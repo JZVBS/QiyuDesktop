@@ -117,20 +117,6 @@ pwsh -File .\tools\package.ps1 -MakeNSIS "C:\Program Files (x86)\NSIS\makensis.e
 
 构建脚本会检查微软引导程序的数字签名，在 `dist` 下按版本生成安装程序、轻量版、源码包和 SHA256SUMS.txt。源码包采用文件清单打包。构建目录、个人配置、录屏、成片和第三方安装工具不在源码包中。
 
-## 自愿赞助
-
-如果这个项目帮到了你，欢迎自愿支持后续维护。
-
-赞助完全自愿，不影响按本项目许可使用，也不构成购买、额外授权或服务承诺。
-
-**微信支付**
-
-<img src="./ai-box-wechat.png" alt="微信支付自愿赞助码" width="280">
-
-**支付宝**
-
-<img src="./ai-box-alipay.png" alt="支付宝自愿赞助码" width="280">
-
 <!-- ai-box:author -->
 ## 联系作者
 
