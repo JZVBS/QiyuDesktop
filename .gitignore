@@ -1,0 +1,12 @@
+bin/
+obj/
+out/
+release/
+dist/
+成片/
+预览/*.mp4
+*.pfx
+*.p12
+.env
+.vs/
+*.user

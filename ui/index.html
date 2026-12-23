@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>栖屿桌面</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="widgets.css">
+<link rel="stylesheet" href="clock.css">
+<link rel="stylesheet" href="controls.css">
+</head>
+<body>
+<div id="wall"></div>
+<div id="tint"></div>
+<main>
+  <header>
+    <div class="homeStrip">
+    <button id="brand" title="栖屿桌面菜单">
+      <svg viewBox="0 0 48 36"><circle cx="33" cy="7.5" r="5" fill="#ffdfae"/><path d="M1 27C7 22 13 6 18 6Q21 6 28 18 Q25 20 21 26 Q13 34 1 27M16 33C26 30 29 17 34 17 Q37 17 46 28 C36 26 25 36 16 33" fill="currentColor"/></svg>
+      <strong>栖屿桌面</strong>
+    </button>
+    <button id="computer" title="在资源管理器中打开此电脑"><i data-icon="laptop"></i>我的电脑</button>
+    </div>
+    <div class="tools">
+      <label id="search" class="frost"><i data-icon="search"></i><input id="query" placeholder="搜索桌面" maxlength="100" autocomplete="off" spellcheck="false"><kbd>Ctrl K</kbd><button id="clear" title="清空搜索" data-icon="x"></button></label>
+      <button class="round frost" data-icon="widgets" id="windows" title="组件管理与分类窗口"></button>
+      <button class="round frost" data-icon="wall" id="gallery" title="壁纸库"></button>
+      <button class="round frost" data-icon="gear" id="settings" title="偏好设置"></button>
+    </div>
+  </header>
+  <section id="board" class="frost folded" inert aria-label="桌面项目">
+    <div class="boardTop"><nav></nav><button class="small" id="add" data-icon="plus" title="添加分类、文件或应用"></button><button class="small" id="fold" data-icon="fold" title="收起应用面板"></button></div>
+    <div id="grid"></div>
+    <footer><span id="count"></span><div id="pager"></div><button id="layout" title="图标大小与排列" class="small" data-icon="tune"></button></footer>
+  </section>
+  <section id="rail" class="frost" aria-label="常用侧栏" hidden>
+    <div class="railHandle" title="拖动移动侧栏 · 上下边缘调整高度"></div>
+    <div id="railItems" aria-label="滚轮浏览应用" role="group"></div>
+    <i class="railProgress" aria-hidden="true"></i>
+    <button id="unfold" data-icon="unfold" title="展开应用面板"></button>
+  </section>
+  <section id="volumes" class="frost" aria-label="磁盘浏览" hidden>
+    <div class="diskHead"><i data-icon="disk"></i><strong>磁盘浏览</strong>
+      <button id="diskRefresh" title="刷新磁盘" data-icon="refresh"></button>
+      <button id="diskMore" title="管理磁盘组件" data-icon="more"></button>
+    </div>
+    <div id="diskList"></div>
+  </section>
+  <section id="clock" hidden><time></time><div id="date"></div></section>
+  <div id="dock" class="frost"></div>
+  <div id="now"><button id="nowName" title="壁纸库"></button><button data-icon="back" id="back" title="上一张壁纸"></button><button data-icon="next" id="next" title="下一张壁纸"></button></div>
+  <button id="restore" class="frost round" data-icon="grid" title="显示桌面图标"></button>
+</main>
+<div id="shade" hidden><article class="frost" role="dialog" aria-labelledby="panelName"></article></div>
+<div id="choiceList" role="listbox" tabindex="-1" hidden></div>
+<div id="menu" class="frost" hidden></div>
+<div id="toast" hidden></div>
+<script src="scene.js"></script>
+<script src="shaders.js"></script>
+<script src="worlds.js"></script>
+<script src="motion.js"></script>
+<script src="icons.js"></script>
+<script src="choices.js"></script>
+<script src="menus.js"></script>
+<script src="walls.js"></script>
+<script src="desk.js"></script>
+<script src="drag.js"></script>
+<script src="widgets.js"></script>
+<script src="disks.js"></script>
+<script src="clock.js"></script>
+<script src="responsive.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

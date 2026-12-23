@@ -1,0 +1,33 @@
+#clock.movable{padding:calc(var(--face)*.055) calc(var(--face)*.12);touch-action:none}
+#clock time{font-size:var(--face)}
+#clock #date{font-size:max(10px,calc(var(--face)*.148));margin-top:calc(var(--face)*.05)}
+#clock.movable.analog{padding:0;width:var(--face);height:var(--face);border-radius:50%}
+#clock .analogFace{display:none;width:100%;height:100%;filter:drop-shadow(0 10px 18px #081a4042) drop-shadow(0 1px 2px #041b3e46);pointer-events:none;text-shadow:none}
+#clock.analog .analogFace{display:block;overflow:visible}
+#dialEdge{pointer-events:stroke}
+#clock.analog :is(time,#date){display:none}
+.dialHands{filter:drop-shadow(.7px 1.2px .6px #18233943)}
+.clockFrame,.clockGrip{position:absolute;opacity:0;transition:opacity .14s,box-shadow .16s}
+.clockFrame{inset:-4px;border:1.5px solid #fbfdffdf;border-radius:16px;box-shadow:0 0 12px #85c5ff54,inset 0 0 15px #90caff1c;pointer-events:none}
+.analog .clockFrame{border-radius:50%;inset:-5px}
+#clock:is(:hover,.adjusting) :is(.clockFrame,.clockGrip){opacity:1}
+.clockGrip{height:26px;width:26px;display:grid;place-items:center;touch-action:none;z-index:3}
+.clockGrip:is(.nw,.se){cursor:nwse-resize}
+.clockGrip:is(.ne,.sw){cursor:nesw-resize}
+.clockGrip:is(.nw,.ne){top:-10px}
+.clockGrip:is(.sw,.se){bottom:-10px}
+.clockGrip:is(.ne,.se){right:-10px}
+.clockGrip:is(.nw,.sw){left:-10px}
+.clockGrip:is(.nw,.ne,.sw,.se):after{content:"";width:9px;height:9px;border-radius:50%;background:white;box-shadow:0 1px 4px #13335e9c,0 0 6px #b0e9ff92;transition:scale .18s ease}
+.clockGrip:hover:after{scale:1.33}
+.clockGrip:is(.n,.s){width:calc(100% - 32px);height:15px;left:16px;cursor:ns-resize}
+.clockGrip:is(.w,.e){width:15px;height:calc(100% - 32px);top:16px;cursor:ew-resize}
+.clockGrip.n{top:-11px}.clockGrip.s{bottom:-11px}
+.clockGrip.e{right:-11px}.clockGrip.w{left:-11px}
+.analog .clockGrip:is(.nw,.ne){top:calc(14.645% - 16px)}
+.analog .clockGrip:is(.sw,.se){bottom:calc(14.645% - 16px)}
+.analog .clockGrip:is(.ne,.se){right:calc(14.645% - 16px)}
+.analog .clockGrip:is(.nw,.sw){left:calc(14.645% - 16px)}
+.analog .clockGrip:is(.n,.s){width:40%;left:30%}
+.analog .clockGrip:is(.w,.e){height:40%;top:30%}
+#clock.clockResize{cursor:grabbing}

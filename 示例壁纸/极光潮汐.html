@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>极光潮汐</title>
+<style>
+*{box-sizing:border-box}
+html,body{background:#030820;margin:0;overflow:hidden;height:100%}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.light{animation:breathe 22s ease-in-out infinite alternate;transform-origin:57% 50%;mix-blend-mode:screen}
+#violet{animation-name:swell;animation-duration:32s;animation-delay:-18s;transform-origin:38% 40%}
+@keyframes breathe{0%{transform:scale(1.02);opacity:.74}40%{opacity:1}100%{transform:scale(1.18,1.15) translateX(-3%);opacity:.9}}
+@keyframes swell{0%{transform:scale(1.22,1.26);opacity:.68}60%{opacity:.4}100%{transform:scale(1.02);opacity:.73}}
+@media(prefers-reduced-motion:reduce){.light{animation:none}}
+</style>
+<canvas id="sky"></canvas><canvas id="green" class="light"></canvas>
+<canvas id="violet" class="light"></canvas><canvas id="shore"></canvas>
+<script>
+function night(){
+  const W=1800,H=Math.min(1680,Math.round(W*innerHeight/innerWidth));
+  let seed=62;
+  function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+  function layer(id){const a=document.getElementById(id);a.width=W;a.height=H;return a.getContext('2d')}
+  const horizon=H*.72,t=layer('sky'),q=layer('shore');
+  function wash(c,y0,y1,colors){const g=c.createLinearGradient(0,y0,0,y1);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+  t.fillStyle=wash(t,0,horizon,['#030518','#061532','#11325c','#2c7385']);t.fillRect(0,0,W,H);
+  for(let i=0;i<4800;i++){
+    const x=rand()*W,y=rand()*horizon,r=.2+Math.pow(rand(),12)*1.34;
+    t.fillStyle='rgba(210,243,255,'+(rand()*(.92-y/H))+')';t.beginPath();t.arc(x,y,r,0,Math.PI*2);t.fill();
+    if(r>1.4){t.fillRect(x-r*3,y-.31,r*6,.62);t.fillRect(x-.3,y-r*3,.6,r*6)}
+  }
+  const colors=[['#04ffd100','#09ffd02b','#5cfbc288','#5de6c620','#02ffc100'],['#ab7fff00','#9364f42b','#8470ffb0','#567dff18','#634bff00']];
+  function ribbon(c,n){
+    let f=.5;
+    for(let x=0;x<W;x++){
+      const v=x/W,y=H*(.25+n*.093+.136*Math.sin(v*7.5+1.43+n*.87)+.032*Math.sin(v*22+4+n*2)+.018*Math.sin(v*36+n));
+      f=f*.94+rand()*.06;
+      const base=y+H*.12,height=H*(.52+.22*Math.sin(v*14+n)+.26*f);
+      const g=c.createLinearGradient(x,base-height,x,base+H*.052);
+      colors[n].forEach((a,i)=>g.addColorStop([0,.54,.86,.93,1][i],a));
+      c.globalAlpha=Math.max(.18,Math.min(.98,.52+3*(f-.5)+.13*rand()+.19*Math.sin(x*.11)+.07*Math.sin(x*.47)));
+      c.fillStyle=g;c.fillRect(x,base-height,1,height+H*.055);
+    }
+  }
+  ribbon(layer('green'),0);ribbon(layer('violet'),1);
+  const mx=W*.71,my=H*.466,r=H*.031;
+  const halo=t.createRadialGradient(mx,my,0,mx,my,r*6);halo.addColorStop(0,'#b6f5ff77');halo.addColorStop(1,'#7dc5ff00');
+  t.fillStyle=halo;t.fillRect(mx-r*6,my-r*6,r*12,r*12);
+  t.fillStyle='#dcffff';t.beginPath();t.arc(mx,my,r,0,Math.PI*2);t.fill();
+  for(let i=0;i<4;i++){
+    const coords=[];let slope=.5;
+    for(let x=0;x<=W;x++){
+      let u=x/W;
+      slope=slope*.96+.04*rand();
+      const y=H*(.532+.052*i+.065*Math.sin(u*8+2+i*.31)+.026*Math.sin(u*27+4+i)+.017*Math.sin(u*54+i*2)+.18*(slope-.5)+rand()*.004);
+      coords.push(Math.min(horizon,y));
+    }
+    q.beginPath();q.moveTo(0,horizon);coords.forEach((y,x)=>q.lineTo(x,y));q.lineTo(W,horizon);
+    q.fillStyle=['#1a3a60','#122b50','#0a1f40','#071530'][i];q.fill();
+  }
+  q.fillStyle=wash(q,horizon,H,['#204769','#0e284b','#081631','#03091c']);q.fillRect(0,horizon,W,H);
+  for(let i=0;i<6700;i++){
+    const x=rand()*W,v=rand(),y=horizon+(H-horizon)*v;
+    q.globalAlpha=rand()*.14*(1-v);q.fillStyle=i%2?'#5fffd9':'#a89afe';
+    q.fillRect(x,y,rand()*57,.5+rand());
+  }
+  for(let i=0;i<590;i++){
+    const a=rand(),x=mx+(rand()+rand()-1)*W*(.012+.056*a),y=horizon+a*H*.228;
+    q.globalAlpha=rand()*.83*(1-a);q.fillStyle='#d3f9ff';q.fillRect(x,y,rand()*15+1,1.2);
+  }
+}
+night();let delay;addEventListener('resize',()=>{clearTimeout(delay);delay=setTimeout(night,225)});
+</script>
+</html>
